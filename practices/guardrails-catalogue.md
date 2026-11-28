@@ -4,30 +4,30 @@ Computational controls only. **Feedforward** constrains generation;
 **feedback** verifies output. Tool choices below are current defaults, not
 commitments — check the bundles for what is actually wired up.
 
-| Category | Type | Java | Python |
-|---|---|---|---|
-| Formatting (auto-fix) | Feedforward | Spotless, google-java-format | Ruff format |
-| Linting | Feedback | Error Prone, PMD, Checkstyle, SpotBugs | Ruff, Pylint |
-| Static typing | Feedback | javac; NullAway or Checker Framework for nullness | mypy strict, Pyright |
-| Runtime contracts | Feedback | Objects.requireNonNull, Bean Validation | Pydantic, beartype, icontract |
-| Architecture rules | Feedback | ArchUnit, Spring Modulith verify() | import-linter, Tach |
-| API compatibility | Feedback | japicmp, Revapi | griffe, mypy stubtest |
-| Contract testing | Feedback | Pact-JVM, Spring Cloud Contract | Pact-Python, schemathesis |
-| Property-based testing | Feedback | jqwik | Hypothesis |
-| Mutation testing | Feedback | PIT, incremental mode | mutmut, cosmic-ray |
-| Coverage gates | Feedback | JaCoCo violationRules | coverage.py fail_under, diff-cover |
-| Custom rules (grown from repeat findings) | Feedback | forbidden-apis, ArchUnit, PMD XPath, Error Prone BugPattern | Ruff banned-api, ast-grep, Opengrep/Semgrep, Fixit |
-| Complexity budgets | Feedback | PMD cyclomatic rules | Ruff mccabe, xenon |
-| Code health (size, nesting, cognitive complexity) | Feedback | PMD `CognitiveComplexity`, `ExcessiveParameterList` | Ruff `PLR` size rules, complexipy |
-| Duplication | Feedback | PMD CPD | jscpd |
-| Dead code | Feedback | unused-deps reports, Qodana | vulture, deptry |
-| Security SAST | Feedback | SpotBugs + FindSecBugs, Semgrep | Bandit, Semgrep |
-| Secrets scanning | Feedback | gitleaks (language-agnostic) | gitleaks |
-| Schema and config | Feedforward | Flyway/Liquibase validate, @ConfigurationProperties validation | Pydantic Settings, check-jsonschema |
-| Codegen from spec | Feedforward | OpenAPI Generator, Avro, Protobuf | datamodel-code-generator, Protobuf |
-| Commit gates | Feedback | pre-commit, commitlint | pre-commit |
-| Build hermeticity | Feedforward | Gradle config cache, dependency locking | uv lockfiles, tox/nox pinned envs |
-| Sandboxing | Feedforward | Devcontainers, read-only mounts, egress limits | Same |
+| Category | Type | Java | Kotlin | Python |
+|---|---|---|---|---|
+| Formatting (auto-fix) | Feedforward | Spotless, google-java-format | Spotless with ktlint (or ktfmt); rules in `.editorconfig` so IntelliJ agrees | Ruff format |
+| Linting | Feedback | Error Prone, PMD, Checkstyle, SpotBugs | detekt; kotlinc `allWarningsAsErrors` with `extraWarnings` | Ruff, Pylint |
+| Static typing | Feedback | javac; NullAway or Checker Framework for nullness | kotlinc (null safety built in); `-Xjsr305=strict` for Java interop; detekt `UnsafeCallOnNullableType` to ban `!!` | mypy strict, Pyright |
+| Runtime contracts | Feedback | Objects.requireNonNull, Bean Validation | `require`/`check`, value classes that validate in `init`, Konform | Pydantic, beartype, icontract |
+| Architecture rules | Feedback | ArchUnit, Spring Modulith verify() | Konsist, ArchUnit; Gradle modules plus `internal` visibility | import-linter, Tach |
+| API compatibility | Feedback | japicmp, Revapi | Kotlin ABI validation (binary-compatibility-validator, built into KGP), `explicitApi()` | griffe, mypy stubtest |
+| Contract testing | Feedback | Pact-JVM, Spring Cloud Contract | Pact-JVM, Spring Cloud Contract | Pact-Python, schemathesis |
+| Property-based testing | Feedback | jqwik | kotest-property | Hypothesis |
+| Mutation testing | Feedback | PIT, incremental mode | PIT with `kotest-extensions-pitest` | mutmut, cosmic-ray |
+| Coverage gates | Feedback | JaCoCo violationRules | Kover verify rules | coverage.py fail_under, diff-cover |
+| Custom rules (grown from repeat findings) | Feedback | forbidden-apis, ArchUnit, PMD XPath, Error Prone BugPattern | detekt `ForbiddenImport`/`ForbiddenMethodCall`, Konsist, ast-grep, custom detekt rule | Ruff banned-api, ast-grep, Opengrep/Semgrep, Fixit |
+| Complexity budgets | Feedback | PMD cyclomatic rules | detekt `CyclomaticComplexMethod` | Ruff mccabe, xenon |
+| Code health (size, nesting, cognitive complexity) | Feedback | PMD `CognitiveComplexity`, `ExcessiveParameterList` | detekt `CognitiveComplexMethod` (off by default), `LongParameterList`, `NestedBlockDepth` | Ruff `PLR` size rules, complexipy |
+| Duplication | Feedback | PMD CPD | PMD CPD (Kotlin language) | jscpd |
+| Dead code | Feedback | unused-deps reports, Qodana | detekt `UnusedPrivateFunction`/`UnusedPrivateProperty`, dependency-analysis-gradle-plugin, Qodana | vulture, deptry |
+| Security SAST | Feedback | SpotBugs + FindSecBugs, Semgrep | Semgrep, CodeQL; FindSecBugs on bytecode is noisy | Bandit, Semgrep |
+| Secrets scanning | Feedback | gitleaks (language-agnostic) | gitleaks | gitleaks |
+| Schema and config | Feedforward | Flyway/Liquibase validate, @ConfigurationProperties validation | Flyway/Liquibase validate, `@ConfigurationProperties` data classes, Hoplite | Pydantic Settings, check-jsonschema |
+| Codegen from spec | Feedforward | OpenAPI Generator, Avro, Protobuf | OpenAPI Generator `kotlin`, Wire (Protobuf), avro4k | datamodel-code-generator, Protobuf |
+| Commit gates | Feedback | pre-commit, commitlint | pre-commit, or a versioned hook Gradle installs via `core.hooksPath` | pre-commit |
+| Build hermeticity | Feedforward | Gradle config cache, dependency locking | Gradle config cache, dependency locking, version catalog | uv lockfiles, tox/nox pinned envs |
+| Sandboxing | Feedforward | Devcontainers, read-only mounts, egress limits | Same | Same |
 
 Dependency and supply-chain controls: see [dependencies.md](dependencies.md).
 Adding rules as problems recur: see [growing-guardrails.md](growing-guardrails.md).
@@ -40,7 +40,10 @@ reviewable.
 
 Mutation testing catches what coverage cannot. Agents readily produce tests
 that assert nothing, and only PIT or mutmut will notice; gate it on changed
-files to keep the cost tolerable.
+files to keep the cost tolerable. On Kotlin, PIT also mutates
+compiler-generated bytecode (null checks, data class methods, coroutine state
+machines), so expect some equivalent mutants and read the report rather than
+chasing 100%.
 
 Python has no compiler enforcing structure, so import-linter's declared layer
 contracts are the only thing standing between an agent and architectural
@@ -55,8 +58,9 @@ failure mode into a computational one.
 Cyclomatic budgets miss what makes code hard to change. A function with seven
 parameters nested five deep can score cognitive complexity 19 and still pass a
 radon grade-C ceiling. Gate the code-health smells directly: argument count and
-nesting (Ruff `PLR`), cognitive complexity (complexipy, or PMD's rule on the
-JVM) and duplication (jscpd, PMD CPD). On existing code, gate changes rather
+nesting (Ruff `PLR`, detekt), cognitive complexity (complexipy, PMD's rule on
+Java, detekt `CognitiveComplexMethod` on Kotlin) and duplication (jscpd, PMD
+CPD). On existing code, gate changes rather
 than the whole codebase: baseline today's hits and let the count only fall.
 
 Hotspots are the behavioural half of what CodeScene sells: files that change
@@ -75,3 +79,16 @@ Java gets a great deal free from the compiler, so marginal effort goes on
 architecture and semantics: ArchUnit, PIT, japicmp. Python starts with nothing
 deterministic, so strict typing plus Ruff plus import-linter is the floor
 before anything else is worth adding.
+
+Kotlin gets more from its compiler than Java: null safety, sealed hierarchies
+with exhaustive `when`, and value classes close gaps that Java needs NullAway
+or Checker Framework for. Turn warnings into errors and the compiler is the
+first gate. Interop is the hole: Java types arrive as platform types, so set
+`-Xjsr305=strict` and ban `!!`. The rest is idiomatic substitution rather than
+new categories: detekt covers what PMD and Checkstyle do for Java, Konsist
+writes architecture rules in Kotlin, and Kover is JetBrains' Kotlin-aware
+coverage tool (JaCoCo still works). The JVM-level tools (PIT,
+ArchUnit, Pact-JVM, CPD, the whole supply chain in
+[dependencies.md](dependencies.md)) carry over unchanged. detekt analyses with
+its own embedded compiler and tends to lag new Kotlin releases, so check that
+it supports your Kotlin version before upgrading.

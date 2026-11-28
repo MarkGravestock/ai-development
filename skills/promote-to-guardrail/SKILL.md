@@ -1,6 +1,6 @@
 ---
 name: promote-to-guardrail
-description: Turn a problem that keeps recurring into a deterministic, tested rule in the project's check gauntlet. Use when the same review finding, agent mistake, spec or guideline violation, or escaped bug shows up a second time, or when asked "can we stop this happening again", "add a lint rule for", "enforce this convention", or "make this a guardrail". Proof of concept; Python-first (Ruff banned-api, import-linter, ast-grep), with the same steps applying to Java.
+description: Turn a problem that keeps recurring into a deterministic, tested rule in the project's check gauntlet. Use when the same review finding, agent mistake, spec or guideline violation, or escaped bug shows up a second time, or when asked "can we stop this happening again", "add a lint rule for", "enforce this convention", or "make this a guardrail". Proof of concept; Python-first (Ruff banned-api, import-linter, ast-grep), with the same steps applying to Java and Kotlin (detekt Forbidden* rules, Konsist, ast-grep).
 ---
 
 # Promote a repeat finding to a guardrail

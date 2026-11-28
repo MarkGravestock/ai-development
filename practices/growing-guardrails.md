@@ -82,3 +82,22 @@ invalid:
 
 Same ladder: banned APIs via forbidden-apis signature files or Checkstyle `IllegalImport`, layers via ArchUnit,
 patterns via ast-grep or PMD XPath rules, logic via a custom Error Prone `BugPattern`.
+
+## The ladder (Kotlin)
+
+Remove before you detect goes further in Kotlin: a value class, a sealed hierarchy with an
+exhaustive `when` or a non-null type often makes the mistake unrepresentable, so no rule is needed.
+Gate in `./gradlew check`.
+
+| Shape of the problem | Tool | Cost to add |
+|---|---|---|
+| "Never import or call X" | detekt `ForbiddenImport` / `ForbiddenMethodCall`, with a reason per entry | Config |
+| "Layer A must not depend on B" | Gradle modules plus `internal` (the compiler enforces it); [Konsist](https://docs.konsist.lemonappdev.com/) or ArchUnit within a module | Config, or a test |
+| Syntactic pattern in some paths | ast-grep YAML rule (`language: kotlin`), tests via `ast-grep test` | One YAML file plus tests |
+| Declaration conventions ("every `*Repository` is an interface in `domain`") | Konsist test, written in Kotest | A test |
+| Needs type resolution, scope awareness or an autofix | Custom detekt rule, tested with `detekt-test` | A Kotlin class |
+| Data-flow or security pattern | Semgrep or Opengrep (both parse Kotlin) | YAML |
+
+ast-grep stays the default beyond config, so one rule style covers all three stacks. Konsist is
+the Kotlin-idiomatic step up: architecture and naming rules are ordinary Kotest specs, so they run
+with the rest of the tests and need no extra tooling.
