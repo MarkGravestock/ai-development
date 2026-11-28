@@ -31,7 +31,7 @@ More dependencies means more attack surface, and agents hallucinate package
 names — slopsquatting is an exploited attack, not a theoretical one. Gates by
 risk:
 
-| Risk | Guardrail | Java | Python |
+| Risk | Guardrail | Java / Kotlin | Python |
 |---|---|---|---|
 | Known CVEs | Scan as build gate with severity threshold | OWASP Dependency-Check, Grype | pip-audit, Grype |
 | Hallucinated or typosquatted packages | Curated registry as sole resolvable source | Artifactory/Nexus virtual repo | Same proxy; pinned index, no fallback |
