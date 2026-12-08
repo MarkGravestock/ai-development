@@ -70,6 +70,14 @@ Java, detekt `CognitiveComplexMethod` on Kotlin) and duplication (jscpd, PMD
 CPD). On existing code, gate changes rather
 than the whole codebase: baseline today's hits and let the count only fall.
 
+A health gate is also a fitness function an agent can refactor against. Pair "the
+score must rise" with "behaviour must not change" and large-scale refactoring becomes
+work an agent can run unattended, because both checks are mechanical. CodeScene
+reported agents taking 300k lines of C to a top Code Health score in days this way,
+with the game still playable. Treat the speed-up as a vendor claim, made against the
+vendor's own metric; the mechanism, two deterministic gates bounding an agent, is
+the transferable part.
+
 Hotspots are the behavioural half of what CodeScene sells: files that change
 often *and* are unhealthy, files that change together, code with one person
 who knows it. That signal is statistical, so it's a report, not a gate. Run
