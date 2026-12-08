@@ -62,6 +62,11 @@ So if the headroom goes into more branches and more parallel agent tasks,
 work-in-progress rises and cycle time gets *worse* while everyone types less.
 Cap what's in flight, and spend the saved time shrinking queues instead.
 
+Human review is the queue that doesn't scale. Studies tend to land around 200 lines
+reviewed per hour, roughly one agent session's output (Tornhill). So shrink what
+needs a human: review the inspectable acceptance tests that define the behaviour,
+and let the gates judge the implementation beneath them.
+
 Agents can also hollow out Orient. Writing the code used to be how a team built its
 model of the system, and that model is what each new signal gets read against.
 Delegate the writing entirely and the code arrives without the understanding. So

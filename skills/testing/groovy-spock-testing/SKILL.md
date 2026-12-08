@@ -14,6 +14,7 @@ Write Groovy/Spock integration tests following the patterns established in this 
 3. **Fixtures for Defaults**: Use fixture classes to provide sensible defaults and reduce test noise
 4. **DSL for Scenarios**: Build test DSLs that express domain scenarios in natural language
 5. **Static Imports**: Leverage static imports extensively for maximum readability
+6. **Inspectable, not just readable**: a default may hide plumbing, never a value the verdict depends on. Every input that changes the outcome, and the expected outcome itself, appears in the test body. Repeating that data across scenarios is fine; a domain expert should be able to judge the test without opening a fixture.
 
 ## Test Structure Pattern
 

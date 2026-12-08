@@ -15,6 +15,7 @@ Write Java/JUnit 5 tests with maximum expressiveness using `@Nested`/`@DisplayNa
 4. **Object Mother + Fluent Builder**: Combine for default fixtures with targeted variation
 5. **Parameterised Tests for Tables**: `@ParameterizedTest` + `@MethodSource` replaces Spock's `where:` block
 6. **Static Imports**: Hide construction noise behind expressive factory method names
+7. **Inspectable, not just readable**: a default may hide plumbing, never a value the verdict depends on. Every input that changes the outcome, and the expected outcome itself, appears in the test body. Repeating that data across scenarios is fine; a domain expert should be able to judge the test without opening a fixture.
 
 ## Test Structure Pattern
 

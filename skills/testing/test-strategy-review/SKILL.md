@@ -111,6 +111,10 @@ tests. `simple-design` rule 4 applies to suites too.
 - **Relevant detail shown, irrelevant detail hidden**: Object Mother plus Test Data
   Builder (or the stack equivalent) supplies defaults; the test states only what matters
   to this rule.
+- **Inspectable, not just readable** (Tornhill): a domain expert can decide from the test
+  alone whether the expected outcome is right. Abstraction that hides plumbing helps; once
+  it hides an input or the outcome, the test stays readable but stops being checkable.
+  Flag any assertion whose expected value comes from a shared fixture rather than the test.
 - **No logic in tests**: no loops or conditionals deciding what to assert. Use a table.
 - **Assertions read in domain terms** and fail with a message that explains the cause
   (Beck: *specific*).
