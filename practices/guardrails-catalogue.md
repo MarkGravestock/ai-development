@@ -29,6 +29,7 @@ commitments — check the bundles for what is actually wired up.
 | Commit gates | Feedback | pre-commit, commitlint | pre-commit, or a versioned hook Gradle installs via `core.hooksPath` | pre-commit |
 | Build hermeticity | Feedforward | Gradle config cache, dependency locking | Gradle config cache, dependency locking, version catalog | uv lockfiles, tox/nox pinned envs |
 | Sandboxing | Feedforward | Devcontainers, read-only mounts, egress limits | Same | Same |
+| Traces from test runs (diagnostic, not a gate) | Feedback | OpenTelemetry Java agent; Testcontainers `LgtmStackContainer` | Same as Java | `opentelemetry-instrument` auto-instrumentation |
 
 Dependency and supply-chain controls: see [dependencies.md](dependencies.md).
 Adding rules as problems recur: see [growing-guardrails.md](growing-guardrails.md).
@@ -108,6 +109,26 @@ drifts. The annotations also help in place, since an agent editing a file sees
 Generation covers structure only. Why a boundary sits where it does is a decision,
 and decisions stay hand-written as short ADRs. It's the same split as executable
 specifications: generate and check the what, keep prose for the why.
+
+## Traces from test runs
+
+Agents debug integration tests the way people do without tools: rerun, add a print,
+guess. Oskar Dudycz's tip turns that into reading evidence. Instrument the code with
+OpenTelemetry (the auto-instrumentation agents are enough to start), export to the
+`grafana/otel-lgtm` container during test runs, and ask the agent things like "show
+me the slowest spans", "run this test until it fails, then compare the failing trace
+with a passing one" or "why is this flaky". He reports less going round in circles
+and far fewer console logs, on his own projects and on
+[Ogooreck](https://github.com/oskardudycz/Ogooreck), his BDD testing library.
+
+It pairs well with outside-in tests. The test treats the system as a black box and
+states the behaviour; the trace opens the box when the behaviour is wrong or slow.
+That keeps tests coupled to behaviour rather than internals without giving up the
+diagnosis.
+
+It's a sensor, not a gate: timings and interleavings vary between runs, so don't
+assert on them in CI. Run the stack locally or in the agent's sandbox, and keep test
+data out of spans the same way you'd keep it out of logs.
 
 ## Stack asymmetry
 
