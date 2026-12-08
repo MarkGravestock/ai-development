@@ -40,6 +40,34 @@ measured on models that will be superseded within months. The direction is
 consistent across studies; the magnitude is not settled. Treat vendor-published
 multiples with the scepticism their commercial framing deserves.
 
+## Dark factories: the argument the evidence misses
+
+The evidence above measures cost and output quality. Adam Tornhill makes a second
+argument that would hold even if a factory's output were perfect. Building software
+has always delivered two things: working code, and the team's understanding of it.
+The understanding is what shapes the next design decision. A dark factory, where no
+human goes near the code, keeps the first and throws away the second. Applied to
+novel work it ships legacy code faster: code nobody on the team understands, a bus
+factor of zero by design. Brooks's split explains why. Agents remove accidental
+complexity (expressing an idea in code), not essential complexity (understanding the
+problem).
+
+He is not against factories. Task uncertainty decides how much autonomy an agent gets:
+
+| Uncertainty | Example | Autonomy |
+|---|---|---|
+| Low | Dependency bumps, routine bug fixes, framework migrations | Dark factory. Demand evidence for each fix, and feed its root-cause analysis back into the factory |
+| Moderate | Extending a well-understood feature | Factory with the lights on: verify assumptions, tighten the spec, validate the outcome |
+| High | A new product capability | A human tight in the loop |
+
+The low row is worth taking seriously. Unplanned work like this can eat 40-50% of a
+week, and automating it frees capacity and cuts the context switches. A dark
+dependency bump is only safe behind the gates in
+[dependencies.md](../practices/dependencies.md), though: cooldown, lockfile-only
+installs, scanning.
+
+- <https://adamtornhill.substack.com/p/dark-software-factories-before-you> (December 2026)
+
 ## Where ceremony does earn its keep
 
 - Greenfield work with no conventions for the agent to ground against

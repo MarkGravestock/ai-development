@@ -62,6 +62,13 @@ So if the headroom goes into more branches and more parallel agent tasks,
 work-in-progress rises and cycle time gets *worse* while everyone types less.
 Cap what's in flight, and spend the saved time shrinking queues instead.
 
+Agents can also hollow out Orient. Writing the code used to be how a team built its
+model of the system, and that model is what each new signal gets read against.
+Delegate the writing entirely and the code arrives without the understanding. So
+match autonomy to uncertainty: hand off the predictable work, and keep a human in
+the loop wherever the work is still discovery
+([approach.md](../tooling/approach.md#dark-factories-the-argument-the-evidence-misses)).
+
 ## Consequences for this repo
 
 - Any process addition gets the guardrails question: does this shorten or
