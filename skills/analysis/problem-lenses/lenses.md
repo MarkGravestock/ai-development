@@ -147,8 +147,16 @@ disagreement surfaces immediately:
 Row three is the one that ends the argument. Half the room thought "overnight" meant
 "crosses midnight"; the billing rule actually keys on 02:00.
 
+**Keep them inspectable.** A test is inspectable when a domain expert can decide from the
+test alone whether the expected outcome is right, without reading the implementation
+(Tornhill). That means domain-language assertions like `has-code-health-score? review
+6.3`, not five lines of JSON path checks. Agents make the rewrite cheap, so the old
+excuse of having found the right abstraction fifteen tests too late no longer holds.
+
 **Fails when** examples are written after the code, by the people who wrote the code. Then
-they document what was built rather than what was wanted, and agree with the bug.
+they document what was built rather than what was wanted, and agree with the bug. With an
+agent implementing, commit the examples before it starts, so it cannot make them pass by
+editing them.
 
 ---
 

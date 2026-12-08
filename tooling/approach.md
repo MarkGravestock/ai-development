@@ -68,6 +68,23 @@ installs, scanning.
 
 - <https://adamtornhill.substack.com/p/dark-software-factories-before-you> (December 2026)
 
+## The spec belongs in code
+
+Dave Farley's line names the problem with prompt-heavy frameworks: spec-driven
+development got the diagnosis right and the medium wrong. Natural language is too
+ambiguous to be the thing an agent builds against. Tornhill's workflow moves the spec
+into code instead. A short prose statement gives purpose and constraints, then a human
+writes high-level end-to-end tests and keeps them inspectable. Agents do everything
+below that line: the test DSL, the implementation, the unit tests. In this repo's terms
+the spec moves from inferential feedforward to computational feedback. Those tests are
+evidence, "worth more than any capital letters or bold IMPORTANT sections in a prompt."
+
+One gap remains, which is why the human stays on the acceptance tests. Coverage gates,
+mutation testing and automated review all guarantee something about the code that
+exists. None of them can tell you a case is missing.
+
+- <https://adamtornhill.substack.com/p/ai-first-workflows-code-as-a-strategic> (November 2026)
+
 ## Where ceremony does earn its keep
 
 - Greenfield work with no conventions for the agent to ground against
