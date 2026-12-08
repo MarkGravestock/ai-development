@@ -149,10 +149,17 @@ Row three is the one that ends the argument. Half the room thought "overnight" m
 
 **Keep the why next to the examples.** The strongest form of this lens is living
 documentation: explanatory prose and example tables in one document, instrumented so the
-examples run. Concordion and FitNesse work this way, so the reason for a rule cannot drift
-away from its cases. Gherkin's Given/When/Then carries the same idea in a stiffer grammar,
-which tends to squeeze out the prose that explains why. With an agent, the human owns the
-specification and the agent writes the fixtures and the implementation beneath it.
+examples run. Concordion and FitNesse show the principle most clearly, so the reason for a
+rule cannot drift away from its cases. Gherkin's Given/When/Then carries the same idea in
+a stiffer grammar, which tends to squeeze out the prose that explains why. With an agent,
+the human owns the specification and the agent writes the fixtures and the implementation
+beneath it.
+
+Take the principle rather than the tool. Those tools never gained wide adoption, and with
+an agent that costs twice: it knows them poorly, so it writes worse fixtures. Mainstream
+frameworks get most of the way. Spock's `where:` tables are example tables and its block
+labels hold the prose; JUnit 5 and Kotest data-driven tests with descriptive names and
+domain assertions do the same.
 
 **Keep them inspectable.** A test is inspectable when a domain expert can decide from the
 test alone whether the expected outcome is right, without reading the implementation

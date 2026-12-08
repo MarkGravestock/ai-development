@@ -89,6 +89,10 @@ Concordion and FitNesse interleave explanatory prose with example tables that ru
 reason for a rule travels with its examples and cannot drift away from them. That is
 specification by example's living documentation, and it splits cleanly with an agent:
 the human owns the specification, the agent writes the fixtures and the code beneath it.
+Take the principle rather than the tools, though. They never gained wide adoption, and
+an agent knows them poorly (the argument in [dependencies.md](../practices/dependencies.md)),
+so mainstream test frameworks with example tables and descriptive names are usually the
+better route.
 
 One gap remains, which is why the human stays on the acceptance tests. Coverage gates,
 mutation testing and automated review all guarantee something about the code that
