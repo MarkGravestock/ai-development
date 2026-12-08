@@ -1,6 +1,6 @@
 ---
 name: problem-lenses
-description: Nine lenses for analysing a problem before building it — Cynefin, impact mapping, Wardley mapping, specification by example, domain storytelling, event storming, domain-driven design, systems thinking, LeSS principles. Use whenever work is starting and the problem is not yet clear: vague or contested requirements, an unfamiliar domain, arguments about scope or approach, build-vs-buy calls, a bug or complaint that keeps coming back, teams hitting their numbers while delivery stays slow, or a request to frame a problem, run discovery, model a domain, find bounded contexts, map impacts, or work out what to build first. Routes to the one lens that answers the question actually blocking progress, rather than running all nine.
+description: Nine lenses for analysing a problem before building it — Cynefin, impact mapping, Wardley mapping, specification by example, domain storytelling, event storming, domain-driven design, systems thinking, LeSS principles. Use whenever work is starting and the problem is not yet clear — vague or contested requirements, an unfamiliar domain, arguments about scope or approach, build-vs-buy calls, a bug or complaint that keeps coming back, teams hitting their numbers while delivery stays slow, or a request to frame a problem, run discovery, model a domain, find bounded contexts, map impacts, or work out what to build first. Routes to the one lens that answers the question actually blocking progress, rather than running all nine.
 ---
 
 # Problem lenses

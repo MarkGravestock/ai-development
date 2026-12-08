@@ -43,6 +43,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_ROOT = REPO_ROOT / "skills"
 NOTES_DIR = SKILLS_ROOT / "writing" / "notes"
 NAME_RE = re.compile(r"^name:\s*(\S+)\s*$", re.MULTILINE)
+FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 
 # (canonical file, directories that need a copy of it, name to copy it as).
 # Composition metadata belongs with the skills that need it, but an installed
@@ -117,8 +118,31 @@ def link(source: Path, dest: Path) -> None:
         ) from exc
 
 
+def check_frontmatter(skill_md: Path, text: str) -> None:
+    # Stdlib-only, so not a full YAML parse: it catches the mistake that has
+    # actually bitten us. In an unquoted scalar, ": " starts a nested mapping
+    # and " #" starts a comment, so strict harnesses reject the whole block.
+    match = FRONTMATTER_RE.match(text.replace("\r\n", "\n"))
+    if not match:
+        raise SystemExit(f"{skill_md}: no `---` frontmatter block at the top of the file")
+    for lineno, line in enumerate(match.group(1).splitlines(), start=2):
+        if not line or line[0].isspace():
+            continue
+        key, sep, value = line.partition(":")
+        value = value.strip()
+        if not sep or not value or value[0] in "\"'|>":
+            continue
+        if ": " in value or " #" in value:
+            raise SystemExit(
+                f"{skill_md}:{lineno}: unquoted `{key}` value contains ': ' or ' #', which YAML "
+                "reads as a nested key or a comment. Quote the value or reword it."
+            )
+
+
 def skill_name(skill_md: Path) -> str:
-    match = NAME_RE.search(skill_md.read_text(encoding="utf-8"))
+    text = skill_md.read_text(encoding="utf-8")
+    check_frontmatter(skill_md, text)
+    match = NAME_RE.search(text)
     if not match:
         raise SystemExit(f"{skill_md}: no `name:` field in frontmatter")
     return match.group(1)
