@@ -1,6 +1,6 @@
 ---
 name: problem-lenses
-description: Nine lenses for analysing a problem before building it — Cynefin, impact mapping, Wardley mapping, specification by example, domain storytelling, event storming, domain-driven design, systems thinking, LeSS principles. Use whenever work is starting and the problem is not yet clear: vague or contested requirements, an unfamiliar domain, arguments about scope or approach, build-vs-buy calls, a bug or complaint that keeps coming back, teams hitting their numbers while delivery stays slow, or a request to frame a problem, run discovery, model a domain, find bounded contexts, map impacts, or work out what to build first. Routes to the one lens that answers the question actually blocking progress, rather than running all nine.
+description: Nine lenses for analysing a problem before building it — Cynefin, impact mapping, Wardley mapping, specification by example, domain storytelling, event storming, domain-driven design, systems thinking, LeSS principles. Use whenever work is starting and the problem is not yet clear — vague or contested requirements, an unfamiliar domain, arguments about scope or approach, build-vs-buy calls, a bug or complaint that keeps coming back, teams hitting their numbers while delivery stays slow, or a request to frame a problem, run discovery, model a domain, find bounded contexts, map impacts, or work out what to build first. Routes to the one lens that answers the question actually blocking progress, rather than running all nine.
 ---
 
 # Problem lenses
@@ -17,17 +17,22 @@ for the lens you pick; don't read all nine.
 Cynefin comes before the others because it decides whether analysis is the right move at
 all. Analysing a complex problem harder does not make it tractable; probing does.
 
-| Domain | Cause and effect | What to do |
-|---|---|---|
-| Clear | Obvious | Apply the known answer. No lens needed |
-| Complicated | Knowable with expertise | Analyse — this is where most lenses below earn their keep |
-| Complex | Only visible afterwards | Run a safe-to-fail probe. A walking skeleton beats a workshop |
-| Chaotic | None | Stabilise first, analyse later |
-| Confused | You don't know which | The dangerous default — say so out loud, then split the problem |
+| Domain | Cause and effect | What to do | Agent autonomy |
+|---|---|---|---|
+| Clear | Obvious | Apply the known answer. No lens needed | Delegate fully, with evidence |
+| Complicated | Knowable with expertise | Analyse — this is where most lenses below earn their keep | Agent builds; a human checks the spec and the outcome |
+| Complex | Only visible afterwards | Run a safe-to-fail probe. A walking skeleton beats a workshop | Human tight in the loop |
+| Chaotic | None | Stabilise first, analyse later | Human-led |
+| Confused | You don't know which | The dangerous default — say so out loud, then split the problem | Decide per piece once split |
 
 The common mistake is treating a complex problem as complicated: more analysis, more
 diagrams, more confident plans, and none of it survives contact. Full detail in
 [lenses.md](lenses.md).
+
+The autonomy column follows Adam Tornhill's rule for dark software factories: task
+uncertainty decides how far to hand work to an agent. Writing the code is how a team
+learns the system, so delegating uncertain work fully ships code that nobody
+understands.
 
 ## Route by the question
 

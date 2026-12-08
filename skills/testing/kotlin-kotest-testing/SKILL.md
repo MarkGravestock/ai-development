@@ -15,6 +15,7 @@ Write Kotlin/Kotest tests following patterns that mirror the expressiveness of G
 4. **Custom Matchers as DSL**: Build domain-specific assertion vocabulary with infix extensions
 5. **Data Classes for Immutable Builders**: Use `copy()` for expressive test data construction
 6. **Infix Functions for Natural Language**: Chain conditions and assertions like prose
+7. **Inspectable, not just readable**: a default may hide plumbing, never a value the verdict depends on. Every input that changes the outcome, and the expected outcome itself, appears in the test body. Repeating that data across scenarios is fine; a domain expert should be able to judge the test without opening a fixture.
 
 ## Test Structure Pattern
 

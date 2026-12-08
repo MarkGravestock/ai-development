@@ -12,7 +12,7 @@ mistake for good, at no inference cost, and the set only gets tighter.
    one is noticed.
 2. **Remove before you detect.** Can a type, a library or generated code make the mistake
    impossible? `NewType`, `Literal` and `Protocol` signatures, a sanctioned client
-   ([dependencies.md](dependencies.md)) or codegen from a spec all beat a rule that
+   (see `practices/dependencies.md`) or codegen from a spec all beat a rule that
    catches it afterwards.
 3. **Pick the cheapest tool that can express it** (ladder below). Config beats a pattern
    rule; a pattern rule beats a plugin.
@@ -23,6 +23,15 @@ mistake for good, at no inference cost, and the set only gets tighter.
 6. **Gate it in `poe check`**, never as a warning. For existing violations, suppress each
    with an inline reason and let the count only fall; never relax the rule to reach green.
 7. **Retire** rules made redundant by a type, a library or a built-in lint rule.
+
+The same loop works for fixes. When an agent's transformation keeps succeeding, write it
+down as a narrow recipe: the shape it applies to, the preconditions that must all hold,
+before and after. Keep it only while it passes the gates (behaviour preserved, quality
+not worse). A generic instruction like "apply STRATEGY to remove duplication" is too broad
+for an agent to apply reliably; a recipe that says "two functions identical except for the
+callee, same argument count, no side effects in the arguments" works as a matching rule.
+Tornhill's team grew such a playbook while refactoring 300k lines of C, and the
+codebase-specific recipes it accumulated were what let the agents scale.
 
 ## The ladder (Python)
 
