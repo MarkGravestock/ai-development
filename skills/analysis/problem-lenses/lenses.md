@@ -147,6 +147,13 @@ disagreement surfaces immediately:
 Row three is the one that ends the argument. Half the room thought "overnight" meant
 "crosses midnight"; the billing rule actually keys on 02:00.
 
+**Keep the why next to the examples.** The strongest form of this lens is living
+documentation: explanatory prose and example tables in one document, instrumented so the
+examples run. Concordion and FitNesse work this way, so the reason for a rule cannot drift
+away from its cases. Gherkin's Given/When/Then carries the same idea in a stiffer grammar,
+which tends to squeeze out the prose that explains why. With an agent, the human owns the
+specification and the agent writes the fixtures and the implementation beneath it.
+
 **Keep them inspectable.** A test is inspectable when a domain expert can decide from the
 test alone whether the expected outcome is right, without reading the implementation
 (Tornhill). That means domain-language assertions like `has-code-health-score? review

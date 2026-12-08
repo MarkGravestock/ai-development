@@ -79,6 +79,17 @@ below that line: the test DSL, the implementation, the unit tests. In this repo'
 the spec moves from inferential feedforward to computational feedback. Those tests are
 evidence, "worth more than any capital letters or bold IMPORTANT sections in a prompt."
 
+The prose doesn't go away. It carries what a test can't: why the behaviour matters, and
+constraints like "the existing endpoint must stay stable". It is also the outer loop, so
+an edge case found while writing the tests sends you back to refine it. The tests have
+the final word on behaviour; the prose holds intent.
+
+Executable-specification tools go one step further and keep both in one document.
+Concordion and FitNesse interleave explanatory prose with example tables that run, so the
+reason for a rule travels with its examples and cannot drift away from them. That is
+specification by example's living documentation, and it splits cleanly with an agent:
+the human owns the specification, the agent writes the fixtures and the code beneath it.
+
 One gap remains, which is why the human stays on the acceptance tests. Coverage gates,
 mutation testing and automated review all guarantee something about the code that
 exists. None of them can tell you a case is missing.
