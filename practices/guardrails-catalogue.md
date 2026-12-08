@@ -11,6 +11,7 @@ commitments — check the bundles for what is actually wired up.
 | Static typing | Feedback | javac; NullAway or Checker Framework for nullness | kotlinc (null safety built in); `-Xjsr305=strict` for Java interop; detekt `UnsafeCallOnNullableType` to ban `!!` | mypy strict, Pyright |
 | Runtime contracts | Feedback | Objects.requireNonNull, Bean Validation | `require`/`check`, value classes that validate in `init`, Konform | Pydantic, beartype, icontract |
 | Architecture rules | Feedback | ArchUnit, Spring Modulith verify() | Konsist, ArchUnit; Gradle modules plus `internal` visibility | import-linter, Tach |
+| Architecture docs (generated) | Feedforward | jMolecules annotations; Spring Modulith `Documenter` or Structurizr | jMolecules annotations; Spring Modulith `Documenter` or Structurizr | Tach (`tach show`), pydeps |
 | API compatibility | Feedback | japicmp, Revapi | Kotlin ABI validation (binary-compatibility-validator, built into KGP), `explicitApi()` | griffe, mypy stubtest |
 | Contract testing | Feedback | Pact-JVM, Spring Cloud Contract | Pact-JVM, Spring Cloud Contract | Pact-Python, schemathesis |
 | Property-based testing | Feedback | jqwik | kotest-property | Hypothesis |
@@ -87,6 +88,26 @@ and use the top hotspots to decide where refactoring and new rules go first.
 Buy [CodeScene](https://codescene.com/product/code-health-mcp) or SonarQube
 Server when you want health, behaviour and an agent-facing MCP server in one
 product; the free tools above cover the deterministic part.
+
+## Architecture docs: generate the what, write the why
+
+Documentation for agents has three sources, and they fail differently. Hand-written
+docs are cheap to read and start drifting the day they're written. Asking the agent
+to infer the architecture from code costs tokens every session, gives a different
+answer each time, and can be wrong. Docs generated from annotated code cost nothing at
+inference time and can't drift, because CI rebuilds them from the source of truth.
+
+On the JVM: mark the roles in the code with jMolecules (`@BoundedContext`,
+`@AggregateRoot`, `@ValueObject`, layer annotations), verify them with the
+jMolecules ArchUnit rules, and generate C4 diagrams and module canvases with Spring
+Modulith's `Documenter` or Structurizr. The verification step is what makes the
+output trustworthy: an annotation nothing checks is just another document that
+drifts. The annotations also help in place, since an agent editing a file sees
+`@AggregateRoot` where it works, with no separate doc to load.
+
+Generation covers structure only. Why a boundary sits where it does is a decision,
+and decisions stay hand-written as short ADRs. It's the same split as executable
+specifications: generate and check the what, keep prose for the why.
 
 ## Stack asymmetry
 

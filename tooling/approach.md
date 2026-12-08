@@ -109,7 +109,8 @@ exists. None of them can tell you a case is missing.
 - Teams with inconsistent prompting discipline, where structure levels output
 
 Worth adopting regardless of position on the rest: pre-phase repo grounding
-before touching unfamiliar code.
+before touching unfamiliar code. Prefer grounding generated from the code over prose that drifts
+([guardrails-catalogue.md](../practices/guardrails-catalogue.md#architecture-docs-generate-the-what-write-the-why)).
 
 ## Consequences for this repo
 
