@@ -64,7 +64,8 @@ The low row is worth taking seriously. Unplanned work like this can eat 40-50% o
 week, and automating it frees capacity and cuts the context switches. A dark
 dependency bump is only safe behind the gates in
 [dependencies.md](../practices/dependencies.md), though: cooldown, lockfile-only
-installs, scanning.
+installs, scanning. [vulnerability-factory.md](../practices/vulnerability-factory.md)
+takes the same row end to end, through deployment and observation.
 
 - <https://adamtornhill.substack.com/p/dark-software-factories-before-you> (December 2026)
 

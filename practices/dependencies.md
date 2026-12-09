@@ -60,3 +60,6 @@ Three to implement first, roughly an hour each, and they compose:
 Start with the open stack — OSV-backed scanners, Scorecard, sigstore, Renovate.
 Add a commercial behavioural scanner only once young or small packages become
 load-bearing.
+
+Automating the fixes once a vulnerability is found, through to deployment: see
+[vulnerability-factory.md](vulnerability-factory.md).
