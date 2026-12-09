@@ -50,6 +50,7 @@ investment proportionate to half-life.
 | `practices/guardrails-catalogue.md` | Guardrails by category and type, Java, Kotlin and Python |
 | `practices/growing-guardrails.md` | Turning repeat findings into deterministic rules; which tool for which shape of rule |
 | `practices/dependencies.md` | Libraries as guardrails; supply-chain gates |
+| `practices/vulnerability-factory.md` | Automated vulnerability fixes, end to end through deployment |
 | `skills/` | On-demand skills — analysis, design, testing, writing (catalogue: [skills/README.md](skills/README.md)) |
 | `tooling/approach.md` | Guardrails thesis, control taxonomy, evidence base, known limits |
 | `tooling/harness/` | Harness configuration and the principles behind it — opencode two-tier model setup ([tooling/harness/README.md](tooling/harness/README.md)) |
